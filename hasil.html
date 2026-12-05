@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pilih Bus & Kursi — LORENA Booking</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['"Plus Jakarta Sans"', 'sans-serif'] },
+                    colors: {
+                        lorena: { dark: '#0A4B2A', primary: '#117A3E', bright: '#16A34A', light: '#ECFDF3' }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-[#F8FAFC] text-slate-800 antialiased">
+
+    <!-- Top Booking Stepper Header -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-3 text-sm">
+                <a href="index.html"
+                    class="text-slate-600 hover:text-lorena-primary font-medium flex items-center gap-1">← Beranda</a>
+                <span class="text-slate-300">•</span>
+                <span class="font-extrabold text-lorena-primary">LORENA Booking</span>
+            </div>
+
+            <!-- Stepper -->
+            <div class="hidden md:flex items-center gap-2 text-xs font-semibold">
+                <span class="text-lorena-primary font-bold">1. Pilih Bus &amp; Kursi</span>
+                <span class="text-slate-300">→</span>
+                <span class="text-slate-400">2. Data Penumpang</span>
+                <span class="text-slate-300">→</span>
+                <span class="text-slate-400">3. Bayar QRIS / VA</span>
+                <span class="text-slate-300">→</span>
+                <span class="text-slate-400">4. E-Ticket</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Route Summary Banner -->
+    <section class="bg-[#0A4B2A] text-white py-6">
+        <div
+            class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+                <h1 id="routeTitle" class="text-xl sm:text-2xl font-extrabold">Jakarta (Semua Terminal) → Surabaya
+                    (Bungurasih)</h1>
+                <p id="routeMeta" class="text-xs sm:text-sm text-emerald-200 mt-1">Jum, 12 Des 2026 • 1 Penumpang •
+                    Ditemukan 3 jadwal keberangkatan terbaik</p>
+            </div>
+            <a href="index.html"
+                class="px-4 py-2.5 rounded-xl bg-white text-lorena-dark text-xs sm:text-sm font-bold hover:bg-emerald-50 transition self-start sm:self-auto">
+                Ubah Pencarian
+            </a>
+        </div>
+    </section>
+
+    <!-- Main 3-Column Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+            <!-- Left Column: Filter Jadwal -->
+            <aside class="lg:col-span-3 bg-white rounded-2xl border border-slate-200 p-5 space-y-6">
+                <div class="flex items-center justify-between">
+                    <h2 class="font-extrabold text-base text-slate-900">Filter Jadwal</h2>
+                    <button onclick="resetFilters()"
+                        class="text-xs text-lorena-primary font-semibold hover:underline">Reset</button>
+                </div>
+
+                <!-- Kelas Armada -->
+                <div>
+                    <h3 class="text-xs font-bold text-slate-800 mb-2.5">Kelas Armada</h3>
+                    <div class="space-y-2 text-xs text-slate-600">
+                        <label class="flex items-center gap-2 cursor-pointer">
+                            <input type="checkbox" id="filterAll" checked onchange="applyFilters('all')"
+                                class="accent-lorena-bright rounded">
+                            <span>Semua Kelas (3)</span>
+                        </label>
+                        <label class="flex items-center gap-2 cursor-pointer">
+                            <input type="checkbox" id="filterDD" checked onchange="applyFilters()"
+                                class="accent-lorena-bright rounded">
+                            <span>Double Decker (2)</span>
+                        </label>
+                        <label class="flex items-center gap-2 cursor-pointer">
+                            <input type="checkbox" id="filterEX" checked onchange="applyFilters()"
+                                class="accent-lorena-bright rounded">
+                            <span>Executive Class (1)</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Jam Berangkat -->
+                <div class="pt-4 border-t border-slate-100">
+                    <h3 class="text-xs font-bold text-slate-800 mb-2.5">Jam Berangkat</h3>
+                    <div class="space-y-2 text-xs text-slate-600">
+                        <label class="flex items-center gap-2 cursor-pointer">
+                            <input type="checkbox" id="timeMorning" onchange="applyFilters()"
+                                class="accent-lorena-bright rounded">
+                            <span>Pagi (06:00 – 11:59)</span>
+                        </label>
+                        <label class="flex items-center gap-2 cursor-pointer">
+                            <input type="checkbox" id="timeAfternoon" checked onchange="applyFilters()"
+                                class="accent-lorena-bright rounded">
+                            <span>Sore (12:00 – 17:59)</span>
+                        </label>
+                        <label class="flex items-center gap-2 cursor-pointer">
+                            <input type="checkbox" id="timeNight" checked onchange="applyFilters()"
+                                class="accent-lorena-bright rounded">
+                            <span>Malam (18:00 – 23:59)</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Fasilitas Wajib -->
+                <div class="pt-4 border-t border-slate-100">
+                    <h3 class="text-xs font-bold text-slate-800 mb-2.5">Fasilitas Wajib</h3>
+                    <div class="space-y-2 text-xs text-slate-600">
+                        <label class="flex items-center gap-2">
+                            <input type="checkbox" checked class="accent-lorena-bright rounded">
+                            <span>Wi-Fi &amp; Colokan USB-C</span>
+                        </label>
+                        <label class="flex items-center gap-2">
+                            <input type="checkbox" checked class="accent-lorena-bright rounded">
+                            <span>Toilet Bersih</span>
+                        </label>
+                        <label class="flex items-center gap-2">
+                            <input type="checkbox" checked class="accent-lorena-bright rounded">
+                            <span>Snack &amp; Air Mineral</span>
+                        </label>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Center Column: Bus List -->
+            <section class="lg:col-span-5 space-y-4">
+                <div class="flex items-center justify-between text-xs text-slate-500 px-1">
+                    <span id="busCountText">Menampilkan 3 keberangkatan terbaik</span>
+                    <span class="font-bold text-lorena-primary">Urutkan: Berangkat Paling Awal ▾</span>
+                </div>
+
+                <div id="busListContainer" class="space-y-4">
+                    <!-- Rendered by JS -->
+                </div>
+            </section>
+
+            <!-- Right Column: Interactive Seat Map -->
+            <aside class="lg:col-span-4 bg-white rounded-2xl border border-slate-200 p-5 sticky top-20">
+                <div class="flex items-start justify-between mb-1">
+                    <h2 id="seatPanelTitle" class="font-extrabold text-base text-slate-900">Pilih Kursi · DD-04</h2>
+                </div>
+                <p id="seatPanelSub" class="text-xs text-slate-500 mb-4">Jakarta → Surabaya • 16:30 WIB</p>
+
+                <!-- Deck Switcher -->
+                <div id="deckSwitcher" class="grid grid-cols-2 gap-2 mb-4">
+                    <button type="button" id="btnDeck2" onclick="switchDeck('Lantai 2 (Executive)')"
+                        class="py-2 px-3 rounded-xl border-2 border-lorena-bright bg-lorena-light text-lorena-dark text-xs font-bold transition">
+                        Lantai 2 (Executive)
+                    </button>
+                    <button type="button" id="btnDeck1" onclick="switchDeck('Lantai 1 (Sleeper)')"
+                        class="py-2 px-3 rounded-xl border border-slate-200 text-slate-600 text-xs font-medium hover:bg-slate-50 transition">
+                        Lantai 1 (Sleeper)
+                    </button>
+                </div>
+
+                <!-- Legend -->
+                <div class="flex items-center gap-4 text-[11px] text-slate-600 mb-4 pb-3 border-b border-slate-100">
+                    <span class="flex items-center gap-1.5"><span
+                            class="w-3.5 h-3.5 rounded border border-slate-300 bg-white inline-block"></span>
+                        Tersedia</span>
+                    <span class="flex items-center gap-1.5"><span
+                            class="w-3.5 h-3.5 rounded bg-lorena-primary inline-block"></span> Dipilih</span>
+                    <span class="flex items-center gap-1.5"><span
+                            class="w-3.5 h-3.5 rounded bg-slate-200 inline-block"></span> Terisi</span>
+                </div>
+
+                <!-- Seat Grid Box -->
+                <div class="bg-slate-50/70 rounded-xl border border-slate-200/80 p-4 mb-4">
+                    <div class="flex justify-between text-[11px] font-semibold text-slate-400 mb-3">
+                        <span>Tangga Depan</span>
+                        <span>Depan Bus ↑</span>
+                    </div>
+                    <div id="seatGrid" class="space-y-2.5">
+                        <!-- Rendered by JS -->
+                    </div>
+                </div>
+
+                <!-- Selected Summary & CTA -->
+                <div class="space-y-3 pt-2">
+                    <div class="flex items-center justify-between text-xs">
+                        <span class="text-slate-500">Kursi dipilih: <strong id="selectedSeatLabel"
+                                class="text-slate-900">2C (Lantai 2)</strong></span>
+                        <span id="seatQtyLabel" class="font-bold text-slate-700">1x</span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs text-slate-500">Total Bayar</span>
+                        <span id="totalPriceLabel" class="text-xl font-extrabold text-lorena-primary">Rp 390.000</span>
+                    </div>
+                    <button onclick="proceedToPassenger()"
+                        class="w-full py-3 rounded-xl bg-lorena-primary hover:bg-lorena-dark text-white font-bold text-sm shadow-md transition cursor-pointer">
+                        Lanjut ke Data Penumpang →
+                    </button>
+                </div>
+            </aside>
+
+        </div>
+    </main>
+
+    <script>
+        const buses = [
+            {
+                id: 'DD-04',
+                name: 'LORENA Double Decker · DD-04',
+                type: 'DD',
+                timeSlot: 'afternoon',
+                badge: 'Sedang Dipilih · Lantai 1 & 2',
+                depart: '16:30',
+                originTerm: 'Term. Pulo Gebang',
+                duration: '10j 30m (Tol Trans-Jawa)',
+                arrive: '03:00',
+                destTerm: 'Term. Bungurasih',
+                facilities: 'Wi-Fi · USB-C · Reclining 140° · Selimut · Toilet',
+                seatsLeft: 6,
+                price: 390000
+            },
+            {
+                id: 'EX-12',
+                name: 'LORENA Executive Class · EX-12',
+                type: 'EX',
+                timeSlot: 'afternoon',
+                badge: 'Hemat & Lega',
+                depart: '17:15',
+                originTerm: 'Pool Cawang',
+                duration: '11j 00m (Tol Trans-Jawa)',
+                arrive: '04:15',
+                destTerm: 'Term. Bungurasih',
+                facilities: 'AC · Colokan USB · Legrest · Toilet · Makan 1x',
+                seatsLeft: 14,
+                price: 340000
+            },
+            {
+                id: 'DD-08',
+                name: 'LORENA Double Decker · DD-08',
+                type: 'DD',
+                timeSlot: 'night',
+                badge: 'Keberangkatan Malam',
+                depart: '19:00',
+                originTerm: 'Term. Lebak Bulus',
+                duration: '10j 15m (Direct Tol)',
+                arrive: '05:15',
+                destTerm: 'Term. Bungurasih',
+                facilities: 'Wi-Fi · USB-C · Sleeper Cabin · Toilet · Makan 1x',
+                seatsLeft: 9,
+                price: 420000
+            }
+        ];
+
+        const occupiedSeats = ['1A', '1B', '3B', '3C', '4B', '4D', '5C', '5D'];
+        const seatRows = [
+            ['1A', '1B', '1C', '1D'],
+            ['2A', '2B', '2C', '2D'],
+            ['3A', '3B', '3C', '3D'],
+            ['4A', '4B', '4C', '4D'],
+            ['5A', '5B', '5C', '5D']
+        ];
+
+        let selectedBus = buses[0];
+        let selectedDeck = 'Lantai 2 (Executive)';
+        let selectedSeat = '2C';
+
+        // Load search data from index.html
+        const savedSearch = JSON.parse(localStorage.getItem('lorenaSearch')) || {
+            origin: 'Jakarta (Semua Terminal)',
+            destination: 'Surabaya (Bungurasih)',
+            date: '2026-12-12',
+            passengers: 1
+        };
+
+        document.getElementById('routeTitle').textContent = `${savedSearch.origin} → ${savedSearch.destination}`;
+        document.getElementById('routeMeta').textContent = `Jum, 12 Des 2026 • ${savedSearch.passengers} Penumpang • Ditemukan 3 jadwal keberangkatan`;
+
+        function formatRupiah(num) {
+            return 'Rp ' + num.toLocaleString('id-ID');
+        }
+
+        function renderBuses() {
+            const showDD = document.getElementById('filterDD').checked;
+            const showEX = document.getElementById('filterEX').checked;
+            const showMorning = document.getElementById('timeMorning').checked;
+            const showAfternoon = document.getElementById('timeAfternoon').checked;
+            const showNight = document.getElementById('timeNight').checked;
+
+            const filtered = buses.filter(b => {
+                const typeOk = (b.type === 'DD' && showDD) || (b.type === 'EX' && showEX);
+                const timeOk = (b.timeSlot === 'morning' && showMorning) ||
+                    (b.timeSlot === 'afternoon' && showAfternoon) ||
+                    (b.timeSlot === 'night' && showNight);
+                return typeOk && timeOk;
+            });
+
+            document.getElementById('busCountText').textContent = `Menampilkan ${filtered.length} keberangkatan terbaik`;
+            const container = document.getElementById('busListContainer');
+            container.innerHTML = '';
+
+            filtered.forEach(bus => {
+                const isActive = bus.id === selectedBus.id;
+                const card = document.createElement('div');
+                card.className = `bg-white rounded-2xl p-5 transition ${isActive ? 'border-2 border-lorena-primary shadow-md' : 'border border-slate-200 hover:border-lorena-bright'}`;
+                card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <h3 class="font-extrabold text-sm sm:text-base text-slate-900">${bus.name}</h3>
+            <span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${isActive ? 'bg-lorena-light text-lorena-dark' : 'bg-slate-100 text-slate-600'}">${bus.badge}</span>
+          </div>
+          <div class="grid grid-cols-3 items-center gap-2 my-3">
+            <div>
+              <p class="text-xl font-extrabold text-slate-900">${bus.depart}</p>
+              <p class="text-[11px] text-slate-500">${bus.originTerm}</p>
+            </div>
+            <div class="text-center">
+              <p class="text-[11px] font-semibold text-lorena-primary">${bus.duration}</p>
+              <div class="h-px bg-slate-200 my-1.5 relative flex items-center justify-center">
+                <span class="bg-lorena-light text-lorena-primary px-1.5 text-[10px] rounded">🚌</span>
+              </div>
+            </div>
+            <div class="text-right">
+              <p class="text-xl font-extrabold text-slate-900">${bus.arrive}</p>
+              <p class="text-[11px] text-slate-500">${bus.destTerm}</p>
+            </div>
+          </div>
+          <p class="text-[11px] text-slate-500 pb-4 border-b border-slate-100">${bus.facilities}</p>
+          <div class="pt-3.5 flex items-center justify-between">
+            <div>
+              <span class="text-[11px] text-amber-600 font-semibold block">Tersisa ${bus.seatsLeft} kursi</span>
+              <span class="text-lg font-extrabold text-lorena-primary">${formatRupiah(bus.price)}</span>
+            </div>
+            <button onclick="selectBus('${bus.id}')" class="px-4 py-2.5 rounded-xl text-xs font-bold transition cursor-pointer ${isActive ? 'bg-lorena-primary text-white' : 'border border-lorena-primary text-lorena-primary hover:bg-lorena-light'}">
+              ${isActive ? 'Kursi Dibuka →' : 'Pilih Kursi'}
+            </button>
+          </div>
+        `;
+                container.appendChild(card);
+            });
+        }
+
+        function selectBus(id) {
+            selectedBus = buses.find(b => b.id === id) || buses[0];
+            renderBuses();
+            updateSeatPanel();
+        }
+
+        function switchDeck(deckName) {
+            selectedDeck = deckName;
+            const btn2 = document.getElementById('btnDeck2');
+            const btn1 = document.getElementById('btnDeck1');
+            if (deckName.includes('Lantai 2')) {
+                btn2.className = 'py-2 px-3 rounded-xl border-2 border-lorena-bright bg-lorena-light text-lorena-dark text-xs font-bold transition';
+                btn1.className = 'py-2 px-3 rounded-xl border border-slate-200 text-slate-600 text-xs font-medium hover:bg-slate-50 transition';
+            } else {
+                btn1.className = 'py-2 px-3 rounded-xl border-2 border-lorena-bright bg-lorena-light text-lorena-dark text-xs font-bold transition';
+                btn2.className = 'py-2 px-3 rounded-xl border border-slate-200 text-slate-600 text-xs font-medium hover:bg-slate-50 transition';
+            }
+            updateSeatPanel();
+        }
+
+        function renderSeats() {
+            const grid = document.getElementById('seatGrid');
+            grid.innerHTML = '';
+            seatRows.forEach(row => {
+                const rowDiv = document.createElement('div');
+                rowDiv.className = 'grid grid-cols-5 gap-2 items-center';
+                row.forEach((seat, idx) => {
+                    if (idx === 2) {
+                        const aisle = document.createElement('div');
+                        rowDiv.appendChild(aisle);
+                    }
+                    const isOccupied = occupiedSeats.includes(seat);
+                    const isSelected = selectedSeat === seat;
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.textContent = seat;
+                    btn.disabled = isOccupied;
+                    if (isOccupied) {
+                        btn.className = 'h-9 rounded-lg bg-slate-200 text-slate-400 text-xs font-semibold cursor-not-allowed';
+                    } else if (isSelected) {
+                        btn.className = 'h-9 rounded-lg bg-lorena-primary text-white text-xs font-bold shadow-sm';
+                    } else {
+                        btn.className = 'h-9 rounded-lg bg-white border border-slate-300 hover:border-lorena-bright text-slate-700 text-xs font-semibold cursor-pointer transition';
+                        btn.onclick = () => {
+                            selectedSeat = seat;
+                            renderSeats();
+                            updateSeatPanel();
+                        };
+                    }
+                    rowDiv.appendChild(btn);
+                });
+                grid.appendChild(rowDiv);
+            });
+        }
+
+        function updateSeatPanel() {
+            const shortRoute = `${savedSearch.origin.split(' ')[0]} → ${savedSearch.destination.split(' ')[0]}`;
+            document.getElementById('seatPanelTitle').textContent = `Pilih Kursi · ${selectedBus.id}`;
+            document.getElementById('seatPanelSub').textContent = `${shortRoute} • ${selectedBus.depart} WIB`;
+            const deckShort = selectedDeck.includes('Lantai 2') ? 'Lantai 2' : 'Lantai 1';
+            document.getElementById('selectedSeatLabel').textContent = `${selectedSeat} (${deckShort})`;
+            document.getElementById('totalPriceLabel').textContent = formatRupiah(selectedBus.price);
+        }
+
+        function applyFilters(source) {
+            if (source === 'all') {
+                const allChecked = document.getElementById('filterAll').checked;
+                document.getElementById('filterDD').checked = allChecked;
+                document.getElementById('filterEX').checked = allChecked;
+            }
+            renderBuses();
+        }
+
+        function resetFilters() {
+            document.getElementById('filterAll').checked = true;
+            document.getElementById('filterDD').checked = true;
+            document.getElementById('filterEX').checked = true;
+            document.getElementById('timeMorning').checked = true;
+            document.getElementById('timeAfternoon').checked = true;
+            document.getElementById('timeNight').checked = true;
+            renderBuses();
+        }
+
+        function proceedToPassenger() {
+            const bookingData = {
+                ...savedSearch,
+                busId: selectedBus.id,
+                busName: selectedBus.name,
+                depart: selectedBus.depart,
+                originTerm: selectedBus.originTerm,
+                destTerm: selectedBus.destTerm,
+                seat: selectedSeat,
+                deck: selectedDeck,
+                price: selectedBus.price
+            };
+            localStorage.setItem('lorenaBooking', JSON.stringify(bookingData));
+            window.location.href = 'penumpang.html';
+        }
+
+        renderBuses();
+        renderSeats();
+        updateSeatPanel();
+    </script>
+</body>
+
+</html>

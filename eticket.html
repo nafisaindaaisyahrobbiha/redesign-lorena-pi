@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>E-Ticket Resmi — LORENA Booking</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['"Plus Jakarta Sans"', 'sans-serif'] },
+                    colors: {
+                        lorena: { dark: '#0A4B2A', primary: '#117A3E', bright: '#16A34A', light: '#ECFDF3' }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-[#F8FAFC] text-slate-800 antialiased">
+
+    <!-- Header -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-3 text-sm">
+                <a href="index.html" class="text-slate-600 hover:text-lorena-primary font-medium">← Beranda</a>
+                <span class="text-slate-300">•</span>
+                <span class="font-extrabold text-lorena-primary">LORENA Booking</span>
+            </div>
+
+            <div class="hidden sm:flex items-center gap-2 text-xs font-semibold">
+                <span class="text-slate-500">1. Pilih Bus &amp; Kursi</span>
+                <span class="text-slate-300">→</span>
+                <span class="text-slate-500">2. Data Penumpang &amp; Bayar</span>
+                <span class="text-slate-300">→</span>
+                <span class="text-lorena-primary font-bold">3. E-Ticket</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+
+        <!-- Success Green Banner -->
+        <div
+            class="bg-lorena-primary text-white rounded-2xl p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-lg">
+            <div>
+                <h1 class="text-xl sm:text-2xl font-extrabold flex items-center gap-2">
+                    <span>🎉</span> Pembayaran Berhasil! E-Ticket Anda Sudah Terbit
+                </h1>
+                <p id="bannerSub" class="text-xs sm:text-sm text-emerald-100 mt-1.5">
+                    Kode Booking #LRN-8942 juga telah dikirim otomatis ke WhatsApp 0812-3456-7890
+                </p>
+            </div>
+            <a href="index.html"
+                class="px-5 py-2.5 rounded-xl bg-white text-lorena-dark font-bold text-xs sm:text-sm hover:bg-emerald-50 transition self-start sm:self-auto whitespace-nowrap">
+                Pesan Tiket Lain
+            </a>
+        </div>
+
+        <!-- Bottom Cards Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+            <!-- Left E-Ticket Card -->
+            <section
+                class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+                <div class="space-y-4 flex-1 w-full">
+                    <span
+                        class="inline-block px-3 py-1 rounded-full bg-lorena-light text-lorena-primary text-xs font-bold">
+                        E-Ticket Resmi · Double Decker
+                    </span>
+
+                    <h2 id="ticketRoute" class="text-lg sm:text-xl font-extrabold text-slate-900">
+                        Jakarta (Pulo Gebang) → Surabaya (Bungurasih)
+                    </h2>
+
+                    <div class="space-y-2.5 text-xs sm:text-sm pt-1">
+                        <div class="flex justify-between gap-4">
+                            <span class="text-slate-400">Keberangkatan</span>
+                            <span id="ticketDepart" class="font-bold text-slate-900 text-right">Jum, 12 Des 2026 · 16:30
+                                WIB (Pintu 3)</span>
+                        </div>
+                        <div class="flex justify-between gap-4">
+                            <span class="text-slate-400">Penumpang &amp; Kursi</span>
+                            <span id="ticketPax" class="font-bold text-slate-900 text-right">Nafisa Inda Aisyah · Kursi
+                                2C (Lantai 2)</span>
+                        </div>
+                        <div class="flex justify-between gap-4">
+                            <span class="text-slate-400">Total Lunas (QRIS)</span>
+                            <span id="ticketTotal" class="font-bold text-slate-900 text-right">Rp 331.500 (Termasuk
+                                Diskon LORENAMUDA)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- QR Code Box -->
+                <div
+                    class="bg-slate-50 border border-slate-200/80 rounded-2xl p-4 flex flex-col items-center justify-center self-center sm:self-auto">
+                    <svg class="w-28 h-28" viewBox="0 0 100 100" fill="none">
+                        <rect x="8" y="8" width="28" height="28" rx="4" stroke="#0F172A" stroke-width="6" />
+                        <rect x="17" y="17" width="10" height="10" rx="1" fill="#16A34A" />
+                        <rect x="64" y="8" width="28" height="28" rx="4" stroke="#0F172A" stroke-width="6" />
+                        <rect x="73" y="17" width="10" height="10" rx="1" fill="#16A34A" />
+                        <rect x="8" y="64" width="28" height="28" rx="4" stroke="#0F172A" stroke-width="6" />
+                        <rect x="17" y="73" width="10" height="10" rx="1" fill="#16A34A" />
+                        <rect x="45" y="10" width="10" height="10" rx="2" fill="#0F172A" />
+                        <rect x="43" y="43" width="14" height="14" rx="3" fill="#16A34A" />
+                        <rect x="12" y="45" width="12" height="10" rx="2" fill="#0F172A" />
+                        <rect x="66" y="45" width="12" height="10" rx="2" fill="#0F172A" />
+                        <rect x="46" y="66" width="12" height="12" rx="2" fill="#0F172A" />
+                        <rect x="68" y="70" width="20" height="18" rx="3" fill="#0F172A" />
+                    </svg>
+                    <span class="text-[11px] font-medium text-slate-500 mt-2">Scan saat naik bus</span>
+                </div>
+            </section>
+
+            <!-- Right Live GPS Card -->
+            <aside class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-6 space-y-4">
+                <h2 class="text-lg font-extrabold text-slate-900 flex items-center gap-2">
+                    <span>📍</span> <span id="gpsTitle">Live GPS Armada DD-04</span>
+                </h2>
+                <p class="text-xs sm:text-sm text-slate-500 leading-relaxed">
+                    Posisi saat ini: <strong class="text-slate-700">Tol Cikampek KM 42</strong> · Estimasi tiba di Term.
+                    Pulo Gebang dalam ± 15 menit.
+                </p>
+                <button onclick="sendWhatsAppTicket()"
+                    class="w-full py-3.5 rounded-xl bg-lorena-primary hover:bg-lorena-dark text-white font-bold text-sm shadow-md transition cursor-pointer">
+                    Kirim Tiket ke WhatsApp
+                </button>
+            </aside>
+
+        </div>
+    </main>
+
+    <script>
+        const ticket = JSON.parse(localStorage.getItem('lorenaTicket')) || {
+            origin: 'Jakarta (Semua Terminal)',
+            destination: 'Surabaya (Bungurasih)',
+            busId: 'DD-04',
+            depart: '16:30',
+            seat: '2C',
+            deck: 'Lantai 2 (Executive)',
+            passengerName: 'Nafisa Inda Aisyah',
+            passengerWa: '0812-3456-7890',
+            paymentMethod: 'QRIS',
+            finalTotal: 331500,
+            bookingCode: 'LRN-8942'
+        };
+
+        function formatRupiah(num) {
+            return 'Rp ' + num.toLocaleString('id-ID');
+        }
+
+        document.getElementById('bannerSub').textContent = `Kode Booking #${ticket.bookingCode} juga telah dikirim otomatis ke WhatsApp ${ticket.passengerWa}`;
+        document.getElementById('ticketRoute').textContent = `${ticket.origin.split(' ')[0]} (Pulo Gebang) → ${ticket.destination}`;
+        document.getElementById('ticketDepart').textContent = `Jum, 12 Des 2026 · ${ticket.depart} WIB (Pintu 3)`;
+        const deckShort = ticket.deck.includes('Lantai 2') ? 'Lantai 2' : 'Lantai 1';
+        document.getElementById('ticketPax').textContent = `${ticket.passengerName} · Kursi ${ticket.seat} (${deckShort})`;
+        document.getElementById('ticketTotal').textContent = `${formatRupiah(ticket.finalTotal)} (Termasuk Diskon LORENAMUDA)`;
+        document.getElementById('gpsTitle').textContent = `Live GPS Armada ${ticket.busId}`;
+
+        function sendWhatsAppTicket() {
+            const msg = encodeURIComponent(`Halo! Ini E-Ticket LORENA saya:\nKode Booking: #${ticket.bookingCode}\nNama: ${ticket.passengerName}\nRute: ${ticket.origin} -> ${ticket.destination}\nArmada: ${ticket.busId} | Kursi: ${ticket.seat}\nJadwal: Jum, 12 Des 2026 (${ticket.depart} WIB)`);
+            window.open(`https://wa.me/?text=${msg}`, '_blank');
+        }
+    </script>
+</body>
+
+</html>

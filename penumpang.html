@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Data Penumpang & Pembayaran — LORENA Booking</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['"Plus Jakarta Sans"', 'sans-serif'] },
+                    colors: {
+                        lorena: { dark: '#0A4B2A', primary: '#117A3E', bright: '#16A34A', light: '#ECFDF3' }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-[#F8FAFC] text-slate-800 antialiased">
+
+    <!-- Header -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-3 text-sm">
+                <a href="index.html" class="text-slate-600 hover:text-lorena-primary font-medium">← Beranda</a>
+                <span class="text-slate-300">•</span>
+                <span class="font-extrabold text-lorena-primary">LORENA Booking</span>
+            </div>
+
+            <div class="hidden sm:flex items-center gap-2 text-xs font-semibold">
+                <a href="hasil.html" class="text-slate-500 hover:text-lorena-primary">1. Pilih Bus &amp; Kursi</a>
+                <span class="text-slate-300">→</span>
+                <span class="text-lorena-primary font-bold">2. Data Penumpang &amp; Bayar</span>
+                <span class="text-slate-300">→</span>
+                <span class="text-slate-400">3. E-Ticket</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+            <!-- Left Form Column -->
+            <div class="lg:col-span-7 space-y-6">
+                <!-- Box 1: Passenger Data -->
+                <section class="bg-white rounded-2xl border border-slate-200 p-6">
+                    <h2 class="text-lg font-extrabold text-slate-900 mb-4">1. Data Penumpang (E-Ticket akan dikirim ke
+                        WhatsApp &amp; Email)</h2>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+                        <div>
+                            <label class="block text-[11px] font-semibold text-slate-500 mb-1.5">Nama Lengkap (sesuai
+                                KTP)</label>
+                            <input type="text" id="passengerName" value="Nafisa Inda Aisyah"
+                                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/60 text-sm font-bold text-slate-900 focus:outline-none focus:border-lorena-bright focus:bg-white" />
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-semibold text-slate-500 mb-1.5">Nomor WhatsApp
+                                Aktif</label>
+                            <input type="text" id="passengerWa" value="0812-3456-7890"
+                                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/60 text-sm font-bold text-slate-900 focus:outline-none focus:border-lorena-bright focus:bg-white" />
+                        </div>
+                    </div>
+
+                    <!-- Promo Banner -->
+                    <div id="promoBanner"
+                        class="flex items-center justify-between gap-2 px-4 py-3 rounded-xl bg-lorena-light border border-emerald-300 text-xs">
+                        <span class="font-bold text-lorena-dark">🏷️ Kode Promo Terpasang: LORENAMUDA (Diskon Mahasiswa
+                            15%)</span>
+                        <span id="promoDiscountText" class="font-extrabold text-lorena-primary whitespace-nowrap">- Rp
+                            58.500</span>
+                    </div>
+                </section>
+
+                <!-- Box 2: Payment Methods -->
+                <section class="bg-white rounded-2xl border border-slate-200 p-6">
+                    <h2 class="text-lg font-extrabold text-slate-900 mb-4">2. Pilih Metode Pembayaran Praktis</h2>
+
+                    <div class="space-y-3" id="paymentMethods">
+                        <!-- QRIS -->
+                        <label onclick="selectPayment('QRIS')" id="payCardQRIS"
+                            class="block p-4 rounded-xl border-2 border-lorena-primary bg-lorena-light/60 cursor-pointer transition">
+                            <div class="flex items-center gap-2.5">
+                                <input type="radio" name="payment" value="QRIS" checked class="accent-lorena-primary">
+                                <span class="font-bold text-sm text-lorena-dark">QRIS Instan (GoPay, OVO, DANA,
+                                    ShopeePay, Mobile Banking)</span>
+                            </div>
+                            <p class="text-xs text-slate-500 mt-1 pl-6">Otomatis terkonfirmasi dalam 3 detik tanpa biaya
+                                admin</p>
+                        </label>
+
+                        <!-- Virtual Account -->
+                        <label onclick="selectPayment('VA')" id="payCardVA"
+                            class="block p-4 rounded-xl border border-slate-200 hover:border-slate-300 bg-slate-50/50 cursor-pointer transition">
+                            <div class="flex items-center gap-2.5">
+                                <input type="radio" name="payment" value="VA" class="accent-lorena-primary">
+                                <span class="font-bold text-sm text-slate-800">Virtual Account Bank (BCA, Mandiri, BNI,
+                                    BRI)</span>
+                            </div>
+                            <p class="text-xs text-slate-500 mt-1 pl-6">Transfer mudah lewat ATM atau M-Banking</p>
+                        </label>
+
+                        <!-- Gerai Tunai -->
+                        <label onclick="selectPayment('Gerai')" id="payCardGerai"
+                            class="block p-4 rounded-xl border border-slate-200 hover:border-slate-300 bg-slate-50/50 cursor-pointer transition">
+                            <div class="flex items-center gap-2.5">
+                                <input type="radio" name="payment" value="Gerai" class="accent-lorena-primary">
+                                <span class="font-bold text-sm text-slate-800">Bayar Tunai di Gerai (Alfamart /
+                                    Indomaret / Agen Lorena)</span>
+                            </div>
+                            <p class="text-xs text-slate-500 mt-1 pl-6">Cocok untuk pembayaran tunai dengan kode bayar
+                            </p>
+                        </label>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Right Trip Summary Column -->
+            <aside class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-6 sticky top-20">
+                <h2 class="text-lg font-extrabold text-slate-900 mb-5">Ringkasan Perjalanan</h2>
+
+                <div class="space-y-3 text-xs sm:text-sm pb-5 border-b border-slate-100">
+                    <div class="flex justify-between">
+                        <span class="text-slate-500">Rute</span>
+                        <span id="sumRoute" class="font-bold text-slate-900">Jakarta → Surabaya</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-slate-500">Armada</span>
+                        <span id="sumFleet" class="font-bold text-slate-900">Double Decker DD-04</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-slate-500">Berangkat</span>
+                        <span id="sumDepart" class="font-bold text-slate-900">Jum, 12 Des · 16:30 WIB</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-slate-500">Kursi</span>
+                        <span id="sumSeat" class="font-bold text-slate-900">2C (Lantai 2 Executive)</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-slate-500">Harga Tiket</span>
+                        <span id="sumBasePrice" class="font-bold text-slate-900">Rp 390.000</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-slate-500">Diskon LORENAMUDA</span>
+                        <span id="sumDiscount" class="font-bold text-lorena-primary">- Rp 58.500</span>
+                    </div>
+                </div>
+
+                <!-- Total Box -->
+                <div class="my-5 px-4 py-3.5 rounded-xl bg-lorena-light flex items-center justify-between">
+                    <span class="text-xs sm:text-sm font-bold text-lorena-dark">Total Bayar</span>
+                    <span id="sumFinalTotal" class="text-2xl font-extrabold text-lorena-primary">Rp 331.500</span>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="space-y-2.5">
+                    <button id="payNowBtn" onclick="processPayment()"
+                        class="w-full py-3.5 rounded-xl bg-lorena-primary hover:bg-lorena-dark text-white font-bold text-sm shadow-md transition cursor-pointer">
+                        Bayar Sekarang via QRIS →
+                    </button>
+                    <a href="hasil.html"
+                        class="block w-full py-3 rounded-xl border border-lorena-primary text-lorena-primary hover:bg-lorena-light text-center font-bold text-xs sm:text-sm transition">
+                        ← Ubah Kursi
+                    </a>
+                </div>
+            </aside>
+
+        </div>
+    </main>
+
+    <script>
+        const booking = JSON.parse(localStorage.getItem('lorenaBooking')) || {
+            origin: 'Jakarta (Semua Terminal)',
+            destination: 'Surabaya (Bungurasih)',
+            busId: 'DD-04',
+            busName: 'LORENA Double Decker · DD-04',
+            depart: '16:30',
+            originTerm: 'Term. Pulo Gebang',
+            destTerm: 'Term. Bungurasih',
+            seat: '2C',
+            deck: 'Lantai 2 (Executive)',
+            price: 390000
+        };
+
+        const discount = Math.round(booking.price * 0.15);
+        const finalTotal = booking.price - discount;
+        let selectedMethod = 'QRIS';
+
+        function formatRupiah(num) {
+            return 'Rp ' + num.toLocaleString('id-ID');
+        }
+
+        document.getElementById('sumRoute').textContent = `${booking.origin.split(' ')[0]} → ${booking.destination.split(' ')[0]}`;
+        document.getElementById('sumFleet').textContent = `Double Decker ${booking.busId}`;
+        document.getElementById('sumDepart').textContent = `Jum, 12 Des · ${booking.depart} WIB`;
+        document.getElementById('sumSeat').textContent = `${booking.seat} (${booking.deck.replace('(', '').replace(')', '')})`;
+        document.getElementById('sumBasePrice').textContent = formatRupiah(booking.price);
+        document.getElementById('sumDiscount').textContent = `- ${formatRupiah(discount)}`;
+        document.getElementById('promoDiscountText').textContent = `- ${formatRupiah(discount)}`;
+        document.getElementById('sumFinalTotal').textContent = formatRupiah(finalTotal);
+
+        function selectPayment(method) {
+            selectedMethod = method;
+            ['QRIS', 'VA', 'Gerai'].forEach(m => {
+                const el = document.getElementById(`payCard${m}`);
+                if (m === method) {
+                    el.className = 'block p-4 rounded-xl border-2 border-lorena-primary bg-lorena-light/60 cursor-pointer transition';
+                } else {
+                    el.className = 'block p-4 rounded-xl border border-slate-200 hover:border-slate-300 bg-slate-50/50 cursor-pointer transition';
+                }
+            });
+            document.getElementById('payNowBtn').textContent = `Bayar Sekarang via ${method} →`;
+        }
+
+        function processPayment() {
+            const name = document.getElementById('passengerName').value.trim() || 'Nafisa Inda Aisyah';
+            const wa = document.getElementById('passengerWa').value.trim() || '0812-3456-7890';
+
+            const btn = document.getElementById('payNowBtn');
+            btn.textContent = 'Memproses Pembayaran...';
+            btn.disabled = true;
+
+            const finalTicket = {
+                ...booking,
+                passengerName: name,
+                passengerWa: wa,
+                paymentMethod: selectedMethod,
+                finalTotal: finalTotal,
+                bookingCode: 'LRN-8942'
+            };
+            localStorage.setItem('lorenaTicket', JSON.stringify(finalTicket));
+
+            setTimeout(() => {
+                window.location.href = 'eticket.html';
+            }, 600);
+        }
+    </script>
+</body>
+
+</html>

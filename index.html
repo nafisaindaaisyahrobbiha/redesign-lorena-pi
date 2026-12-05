@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LORENA Transport & Express — Perjalanan Nyaman Antar Kota</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        lorena: {
+                            dark: '#0A4B2A',
+                            primary: '#117A3E',
+                            bright: '#16A34A',
+                            light: '#ECFDF3',
+                            mint: '#D1FAE5',
+                            navy: '#0F172A'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+    </style>
+</head>
+
+<body class="bg-[#F8FAFC] text-slate-800 antialiased">
+
+    <!-- Top Utility Bar -->
+    <div class="bg-[#07381F] text-emerald-100 text-xs py-2 border-b border-emerald-900/60">
+        <div
+            class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-1">
+            <p class="truncate">Melayani Perjalanan Indonesia Sejak 1970 • Call Center 24 Jam: <span
+                    class="font-semibold text-white">021-875 4966</span></p>
+            <div class="flex items-center gap-4 text-emerald-200">
+                <a href="eticket.html" class="hover:text-white transition">Cek Tiket Saya</a>
+                <span>•</span>
+                <button onclick="openTrackModal()" class="hover:text-white transition">Lacak Paket Express</button>
+                <span class="hidden md:inline">•</span>
+                <a href="#footer" class="hidden md:inline hover:text-white transition">Info Korporat & Investor
+                    (Tbk)</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Navbar -->
+    <header class="bg-white sticky top-0 z-40 border-b border-slate-200/80 shadow-xs">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <a href="index.html" class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-lg bg-lorena-bright flex items-center justify-center text-white shadow-sm">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <rect x="3" y="6" width="18" height="11" rx="2" />
+                        <path d="M3 11h18M7 17v2m10-2v2" />
+                        <circle cx="7.5" cy="14" r="1" fill="currentColor" />
+                        <circle cx="16.5" cy="14" r="1" fill="currentColor" />
+                    </svg>
+                </div>
+                <div>
+                    <span
+                        class="font-extrabold text-lorena-dark tracking-tight text-base block leading-none">LORENA</span>
+                    <span class="text-[10px] font-medium text-slate-500 tracking-wider uppercase">Transport &
+                        Express</span>
+                </div>
+            </a>
+
+            <!-- Desktop Nav Links -->
+            <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-600">
+                <a href="index.html" class="text-lorena-primary font-semibold">Pesan Tiket</a>
+                <a href="#rute-populer" class="hover:text-lorena-primary transition">Rute & Jadwal</a>
+                <a href="#armada" class="hover:text-lorena-primary transition">Armada & Fasilitas</a>
+                <a href="#armada" class="hover:text-lorena-primary transition">Shuttle Bandara</a>
+                <button onclick="openTrackModal()" class="hover:text-lorena-primary transition">Kirim Paket</button>
+                <a href="#bantuan" class="hover:text-lorena-primary transition">Agen & Bantuan</a>
+            </nav>
+
+            <!-- Action Buttons -->
+            <div class="hidden sm:flex items-center gap-3">
+                <a href="eticket.html"
+                    class="px-4 py-2 rounded-lg border border-slate-300 text-slate-700 text-sm font-semibold hover:bg-slate-50 transition">
+                    Cek Tiket
+                </a>
+                <button onclick="alert('Fitur Masuk / Daftar Akun Lorena Member segera aktif!')"
+                    class="px-4 py-2 rounded-lg bg-lorena-bright text-white text-sm font-semibold hover:bg-lorena-primary transition shadow-sm">
+                    Masuk / Daftar
+                </button>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobileMenuBtn" class="lg:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+            </button>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobileMenu" class="hidden lg:hidden bg-white border-t border-slate-100 px-4 pt-3 pb-5 space-y-3">
+            <a href="index.html" class="block py-1.5 text-sm font-semibold text-lorena-primary">Pesan Tiket</a>
+            <a href="#rute-populer" class="block py-1.5 text-sm text-slate-600">Rute & Jadwal</a>
+            <a href="#armada" class="block py-1.5 text-sm text-slate-600">Armada & Fasilitas</a>
+            <a href="#bantuan" class="block py-1.5 text-sm text-slate-600">Agen & Bantuan</a>
+            <div class="pt-2 flex gap-2">
+                <a href="eticket.html"
+                    class="flex-1 text-center py-2 rounded-lg border border-slate-300 text-sm font-semibold">Cek
+                    Tiket</a>
+                <button onclick="alert('Silakan lanjutkan pemesanan tiket tanpa perlu login!')"
+                    class="flex-1 py-2 rounded-lg bg-lorena-bright text-white text-sm font-semibold">Masuk /
+                    Daftar</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section
+        class="bg-gradient-to-br from-[#0A4B2A] via-[#0D5B34] to-[#083D22] text-white pt-10 pb-20 lg:pt-14 lg:pb-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Top Hero Split -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center mb-10">
+                <!-- Left Copy -->
+                <div class="lg:col-span-7 space-y-5">
+                    <div
+                        class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-emerald-200 text-xs font-medium">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                        Kemudahan Pemesanan Online • Cepat, Jelas, dan Terpercaya
+                    </div>
+                    <h1 class="text-3xl sm:text-4xl lg:text-[44px] font-extrabold tracking-tight leading-[1.15]">
+                        Perjalanan Nyaman Antar Kota, Pesan Tiket dalam Hitungan Detik.
+                    </h1>
+                    <p class="text-emerald-100/90 text-sm sm:text-base max-w-2xl leading-relaxed">
+                        Dari bus Double Decker berfasilitas Wi-Fi &amp; USB-C untuk anak muda hingga armada keluarga
+                        yang aman &amp; tepat waktu. Cek rute, pilih kursi sendiri, bayar instan via QRIS.
+                    </p>
+                </div>
+
+                <!-- Right Fleet Card Illustration -->
+                <div class="lg:col-span-5">
+                    <div
+                        class="bg-[#12683D]/70 backdrop-blur-sm border border-emerald-400/20 rounded-2xl p-5 shadow-xl">
+                        <div class="bg-emerald-50/95 rounded-xl p-6 flex items-center justify-center mb-4">
+                            <svg class="w-full max-w-[270px] h-auto" viewBox="0 0 320 120" fill="none">
+                                <rect x="18" y="18" width="284" height="76" rx="14" fill="#16A34A" />
+                                <path d="M18 46H302V74H18V46Z" fill="#FFFFFF" />
+                                <rect x="30" y="26" width="38" height="16" rx="3" fill="#DCFCE7" />
+                                <rect x="74" y="26" width="38" height="16" rx="3" fill="#DCFCE7" />
+                                <rect x="118" y="26" width="38" height="16" rx="3" fill="#DCFCE7" />
+                                <rect x="162" y="26" width="38" height="16" rx="3" fill="#DCFCE7" />
+                                <rect x="206" y="26" width="38" height="16" rx="3" fill="#DCFCE7" />
+                                <path d="M254 26H286C291 26 294 30 294 35V66H254V26Z" fill="#BBF7D0" />
+                                <rect x="34" y="54" width="110" height="8" rx="4" fill="#15803D" />
+                                <circle cx="76" cy="94" r="15" fill="#0F172A" />
+                                <circle cx="76" cy="94" r="7" fill="#CBD5E1" />
+                                <circle cx="244" cy="94" r="15" fill="#0F172A" />
+                                <circle cx="244" cy="94" r="7" fill="#CBD5E1" />
+                            </svg>
+                        </div>
+                        <div class="grid grid-cols-3 gap-2.5 text-left">
+                            <div class="bg-[#0B4D2C] border border-emerald-400/20 rounded-xl p-3">
+                                <p class="text-sm sm:text-base font-extrabold text-white">60+ Kota</p>
+                                <p class="text-[11px] text-emerald-200/80">Jawa &amp; Sumatera</p>
+                            </div>
+                            <div class="bg-[#0B4D2C] border border-emerald-400/20 rounded-xl p-3">
+                                <p class="text-sm sm:text-base font-extrabold text-white">4.8 / 5 ★</p>
+                                <p class="text-[11px] text-emerald-200/80">Rating Penumpang</p>
+                            </div>
+                            <div class="bg-[#0B4D2C] border border-emerald-400/20 rounded-xl p-3">
+                                <p class="text-sm sm:text-base font-extrabold text-white">QRIS</p>
+                                <p class="text-[11px] text-emerald-200/80">E-Ticket Instan</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Search Booking Widget -->
+            <div class="bg-white text-slate-800 rounded-2xl p-5 sm:p-6 shadow-2xl border border-slate-100">
+                <div class="flex flex-wrap items-center gap-2 pb-4 mb-5 border-b border-slate-100">
+                    <button type="button" id="tabAkap" onclick="switchServiceTab('akap')"
+                        class="px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border-2 border-lorena-bright bg-lorena-light text-lorena-dark flex items-center gap-2 transition">
+                        <span>🚌</span> Tiket Bus Antar Kota (AKAP)
+                    </button>
+                    <button type="button" id="tabShuttle" onclick="switchServiceTab('shuttle')"
+                        class="px-4 py-2 rounded-full text-xs sm:text-sm font-medium border border-slate-200 text-slate-600 hover:bg-slate-50 flex items-center gap-2 transition">
+                        <span>✈️</span> Shuttle Bandara &amp; Jabodetabek (JAC / JRC)
+                    </button>
+                    <button type="button" onclick="openTrackModal()"
+                        class="px-4 py-2 rounded-full text-xs sm:text-sm font-medium border border-slate-200 text-slate-600 hover:bg-slate-50 flex items-center gap-2 transition">
+                        <span>📦</span> Lacak Paket Lorena Express
+                    </button>
+                </div>
+
+                <form id="searchForm" onsubmit="handleSearchSubmit(event)"
+                    class="grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
+                    <div class="md:col-span-3">
+                        <label class="block text-[11px] font-semibold text-slate-500 mb-1">Dari Kota / Terminal</label>
+                        <select id="originSelect"
+                            class="w-full h-12 px-3.5 rounded-xl border border-slate-200 bg-slate-50/70 text-sm font-semibold text-slate-800 focus:outline-none focus:border-lorena-bright focus:bg-white">
+                            <option value="Jakarta (Semua Terminal)">Jakarta (Semua Terminal)</option>
+                            <option value="Bogor (Terminal Baranangsiang)">Bogor (Terminal Baranangsiang)</option>
+                            <option value="Bandung (Cicaheum / Pool)">Bandung (Cicaheum / Pool)</option>
+                            <option value="Surabaya (Bungurasih)">Surabaya (Bungurasih)</option>
+                            <option value="Malang (Arjosari)">Malang (Arjosari)</option>
+                        </select>
+                    </div>
+
+                    <div class="md:col-span-1 flex justify-center">
+                        <button type="button" onclick="swapLocations()" title="Tukar Asal & Tujuan"
+                            class="w-10 h-12 rounded-xl border border-slate-200 hover:border-lorena-bright hover:bg-lorena-light text-slate-600 hover:text-lorena-primary flex items-center justify-center transition">
+                            ⇄
+                        </button>
+                    </div>
+
+                    <div class="md:col-span-3">
+                        <label class="block text-[11px] font-semibold text-slate-500 mb-1">Tujuan</label>
+                        <select id="destSelect"
+                            class="w-full h-12 px-3.5 rounded-xl border border-slate-200 bg-slate-50/70 text-sm font-semibold text-slate-800 focus:outline-none focus:border-lorena-bright focus:bg-white">
+                            <option value="Surabaya (Bungurasih)">Surabaya (Bungurasih)</option>
+                            <option value="Bandung (Cicaheum / Pool)">Bandung (Cicaheum / Pool)</option>
+                            <option value="Yogyakarta (Terminal Giwangan)">Yogyakarta (Terminal Giwangan)</option>
+                            <option value="Malang (Arjosari)">Malang (Arjosari)</option>
+                            <option value="Jakarta (Semua Terminal)">Jakarta (Semua Terminal)</option>
+                        </select>
+                    </div>
+
+                    <div class="md:col-span-2">
+                        <label class="block text-[11px] font-semibold text-slate-500 mb-1">Tanggal Berangkat</label>
+                        <input type="date" id="dateInput" value="2026-12-12"
+                            class="w-full h-12 px-3 rounded-xl border border-slate-200 bg-slate-50/70 text-sm font-semibold text-slate-800 focus:outline-none focus:border-lorena-bright focus:bg-white" />
+                    </div>
+
+                    <div class="md:col-span-2">
+                        <label class="block text-[11px] font-semibold text-slate-500 mb-1">Penumpang</label>
+                        <select id="paxSelect"
+                            class="w-full h-12 px-3 rounded-xl border border-slate-200 bg-slate-50/70 text-sm font-semibold text-slate-800 focus:outline-none focus:border-lorena-bright focus:bg-white">
+                            <option value="1">1 Kursi • Dewasa</option>
+                            <option value="2">2 Kursi • Dewasa</option>
+                            <option value="3">3 Kursi • Dewasa</option>
+                            <option value="4">4 Kursi • Keluarga</option>
+                        </select>
+                    </div>
+
+                    <div class="md:col-span-1">
+                        <button type="submit"
+                            class="w-full h-12 rounded-xl bg-lorena-bright hover:bg-lorena-primary text-white font-bold text-sm shadow-md shadow-emerald-600/20 transition cursor-pointer">
+                            Cari Tiket
+                        </button>
+                    </div>
+                </form>
+
+                <div class="mt-4 pt-3 border-t border-slate-100 flex flex-wrap items-center gap-2 text-xs">
+                    <span class="text-slate-400 font-medium">Pencarian cepat:</span>
+                    <button type="button" onclick="quickFillRoute('Jakarta (Semua Terminal)', 'Surabaya (Bungurasih)')"
+                        class="px-3 py-1 rounded-full bg-slate-100 hover:bg-lorena-light hover:text-lorena-dark text-slate-600 font-medium transition">Jakarta
+                        → Surabaya</button>
+                    <button type="button"
+                        onclick="quickFillRoute('Jakarta (Semua Terminal)', 'Bandung (Cicaheum / Pool)')"
+                        class="px-3 py-1 rounded-full bg-slate-100 hover:bg-lorena-light hover:text-lorena-dark text-slate-600 font-medium transition">Jakarta
+                        → Bandung</button>
+                    <button type="button"
+                        onclick="quickFillRoute('Bogor (Terminal Baranangsiang)', 'Yogyakarta (Terminal Giwangan)')"
+                        class="px-3 py-1 rounded-full bg-slate-100 hover:bg-lorena-light hover:text-lorena-dark text-slate-600 font-medium transition">Bogor
+                        → Yogyakarta</button>
+                    <button type="button" onclick="quickFillRoute('Jakarta (Semua Terminal)', 'Malang (Arjosari)')"
+                        class="px-3 py-1 rounded-full bg-slate-100 hover:bg-lorena-light hover:text-lorena-dark text-slate-600 font-medium transition">Jakarta
+                        → Malang</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: Rute Populer -->
+    <section id="rute-populer" class="py-14 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+            <div>
+                <p class="text-xs font-bold uppercase tracking-wider text-lorena-primary mb-1">RUTE POPULER &amp; HARGA
+                    TRANSPARAN</p>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Mau ke mana minggu ini?</h2>
+            </div>
+            <a href="hasil.html"
+                class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg border border-slate-300 bg-white text-sm font-semibold text-slate-700 hover:bg-slate-50 transition self-start sm:self-auto">
+                Lihat Semua 60+ Rute →
+            </a>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <div
+                class="bg-white rounded-2xl p-5 border border-slate-200/90 hover:border-lorena-bright hover:shadow-lg transition flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between text-xs mb-3">
+                        <span class="px-2.5 py-1 rounded-md bg-lorena-light text-lorena-dark font-bold">DIRECT TOL
+                            TRANS-JAWA</span>
+                        <span class="text-slate-400 font-medium">± 10 Jam</span>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-slate-900">Jakarta → Surabaya</h3>
+                    <p class="text-xs text-slate-500 mt-1">Pulo Gebang → Bungurasih</p>
+                    <p class="text-xs font-medium text-lorena-primary mt-2">Double Decker / Executive</p>
+                </div>
+                <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between">
+                    <div>
+                        <span class="text-[11px] text-slate-400 block">Mulai dari</span>
+                        <span class="text-lg font-extrabold text-slate-900">Rp 340.000</span>
+                    </div>
+                    <button onclick="selectPopularRoute('Jakarta (Semua Terminal)', 'Surabaya (Bungurasih)')"
+                        class="px-4 py-2 rounded-lg border border-slate-300 hover:border-lorena-bright hover:bg-lorena-bright hover:text-white text-xs font-bold text-slate-700 transition">
+                        Pilih
+                    </button>
+                </div>
+            </div>
+
+            <div
+                class="bg-white rounded-2xl p-5 border border-slate-200/90 hover:border-lorena-bright hover:shadow-lg transition flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between text-xs mb-3">
+                        <span class="px-2.5 py-1 rounded-md bg-lorena-light text-lorena-dark font-bold">SHUTTLE /
+                            AKAP</span>
+                        <span class="text-slate-400 font-medium">± 3 Jam</span>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-slate-900">Jakarta → Bandung</h3>
+                    <p class="text-xs text-slate-500 mt-1">Cawang / Lebak Bulus → Pasteur</p>
+                    <p class="text-xs font-medium text-lorena-primary mt-2">Shuttle / Executive</p>
+                </div>
+                <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between">
+                    <div>
+                        <span class="text-[11px] text-slate-400 block">Mulai dari</span>
+                        <span class="text-lg font-extrabold text-slate-900">Rp 115.000</span>
+                    </div>
+                    <button onclick="selectPopularRoute('Jakarta (Semua Terminal)', 'Bandung (Cicaheum / Pool)')"
+                        class="px-4 py-2 rounded-lg border border-slate-300 hover:border-lorena-bright hover:bg-lorena-bright hover:text-white text-xs font-bold text-slate-700 transition">
+                        Pilih
+                    </button>
+                </div>
+            </div>
+
+            <div
+                class="bg-white rounded-2xl p-5 border border-slate-200/90 hover:border-lorena-bright hover:shadow-lg transition flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between text-xs mb-3">
+                        <span class="px-2.5 py-1 rounded-md bg-lorena-light text-lorena-dark font-bold">DIRECT TOL
+                            TRANS-JAWA</span>
+                        <span class="text-slate-400 font-medium">± 8 Jam</span>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-slate-900">Bogor → Yogyakarta</h3>
+                    <p class="text-xs text-slate-500 mt-1">Tajur → Terminal Giwangan</p>
+                    <p class="text-xs font-medium text-lorena-primary mt-2">Executive / Sleeper</p>
+                </div>
+                <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between">
+                    <div>
+                        <span class="text-[11px] text-slate-400 block">Mulai dari</span>
+                        <span class="text-lg font-extrabold text-slate-900">Rp 290.000</span>
+                    </div>
+                    <button
+                        onclick="selectPopularRoute('Bogor (Terminal Baranangsiang)', 'Yogyakarta (Terminal Giwangan)')"
+                        class="px-4 py-2 rounded-lg border border-slate-300 hover:border-lorena-bright hover:bg-lorena-bright hover:text-white text-xs font-bold text-slate-700 transition">
+                        Pilih
+                    </button>
+                </div>
+            </div>
+
+            <div
+                class="bg-white rounded-2xl p-5 border border-slate-200/90 hover:border-lorena-bright hover:shadow-lg transition flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between text-xs mb-3">
+                        <span class="px-2.5 py-1 rounded-md bg-lorena-light text-lorena-dark font-bold">DIRECT TOL
+                            TRANS-JAWA</span>
+                        <span class="text-slate-400 font-medium">± 11 Jam</span>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-slate-900">Jakarta → Malang</h3>
+                    <p class="text-xs text-slate-500 mt-1">Pulo Gebang → Arjosari</p>
+                    <p class="text-xs font-medium text-lorena-primary mt-2">Double Decker / Executive</p>
+                </div>
+                <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between">
+                    <div>
+                        <span class="text-[11px] text-slate-400 block">Mulai dari</span>
+                        <span class="text-lg font-extrabold text-slate-900">Rp 375.000</span>
+                    </div>
+                    <button onclick="selectPopularRoute('Jakarta (Semua Terminal)', 'Malang (Arjosari)')"
+                        class="px-4 py-2 rounded-lg border border-slate-300 hover:border-lorena-bright hover:bg-lorena-bright hover:text-white text-xs font-bold text-slate-700 transition">
+                        Pilih
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: Armada & Layanan -->
+    <section id="armada" class="py-14 bg-white border-y border-slate-200/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-8">
+                <p class="text-xs font-bold uppercase tracking-wider text-lorena-primary mb-1">ARMADA &amp; LAYANAN
+                    LORENA</p>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Pilih kelas sesuai gaya perjalananmu</h2>
+                <p class="text-sm text-slate-500 mt-1">Seluruh layanan kami dijelaskan secara sederhana — mulai dari bus
+                    tingkat modern untuk anak muda hingga shuttle bandara dan kirim paket.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <div
+                    class="rounded-2xl border border-slate-200 p-5 flex flex-col justify-between hover:shadow-md transition">
+                    <div>
+                        <div class="bg-lorena-light rounded-xl p-5 flex justify-center mb-4">
+                            <svg class="w-28 h-14" viewBox="0 0 140 64" fill="none">
+                                <rect x="8" y="8" width="124" height="42" rx="7" fill="#16A34A" />
+                                <rect x="8" y="24" width="124" height="12" fill="#FFFFFF" />
+                                <circle cx="34" cy="52" r="8" fill="#0F172A" />
+                                <circle cx="106" cy="52" r="8" fill="#0F172A" />
+                            </svg>
+                        </div>
+                        <span
+                            class="inline-block px-2.5 py-0.5 rounded-full bg-lorena-light text-lorena-dark text-[11px] font-bold mb-2">Paling
+                            Populer</span>
+                        <h3 class="font-extrabold text-base text-slate-900">Bus Tingkat (Double Decker)</h3>
+                        <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">Favorit anak muda &amp; mahasiswa:
+                            legrest ekstra, colokan USB-C, Wi-Fi, selimut, dan toilet bersih.</p>
+                    </div>
+                    <p class="text-xs font-bold text-lorena-primary mt-4 pt-3 border-t border-slate-100">Mulai Rp
+                        340.000 • Antar Kota</p>
+                </div>
+
+                <div
+                    class="rounded-2xl border border-slate-200 p-5 flex flex-col justify-between hover:shadow-md transition">
+                    <div>
+                        <div class="bg-lorena-light rounded-xl p-5 flex justify-center mb-4">
+                            <svg class="w-28 h-14" viewBox="0 0 140 64" fill="none">
+                                <rect x="8" y="10" width="124" height="40" rx="7" fill="#117A3E" />
+                                <rect x="8" y="25" width="124" height="11" fill="#FFFFFF" />
+                                <circle cx="34" cy="52" r="8" fill="#0F172A" />
+                                <circle cx="106" cy="52" r="8" fill="#0F172A" />
+                            </svg>
+                        </div>
+                        <span
+                            class="inline-block px-2.5 py-0.5 rounded-full bg-lorena-light text-lorena-dark text-[11px] font-bold mb-2">Keluarga
+                            &amp; Bisnis</span>
+                        <h3 class="font-extrabold text-base text-slate-900">Executive Class (AKAP)</h3>
+                        <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">Kenyamanan untuk keluarga &amp;
+                            perjalanan bisnis. Ruang kaki lega, AC sejuk, dan bagasi luas.</p>
+                    </div>
+                    <p class="text-xs font-bold text-lorena-primary mt-4 pt-3 border-t border-slate-100">Mulai Rp
+                        240.000 • Antar Kota</p>
+                </div>
+
+                <div
+                    class="rounded-2xl border border-slate-200 p-5 flex flex-col justify-between hover:shadow-md transition">
+                    <div>
+                        <div class="bg-lorena-light rounded-xl p-5 flex justify-center mb-4">
+                            <svg class="w-28 h-14" viewBox="0 0 140 64" fill="none">
+                                <rect x="14" y="12" width="112" height="38" rx="8" fill="#16A34A" />
+                                <rect x="14" y="26" width="112" height="10" fill="#FFFFFF" />
+                                <circle cx="38" cy="52" r="8" fill="#0F172A" />
+                                <circle cx="102" cy="52" r="8" fill="#0F172A" />
+                            </svg>
+                        </div>
+                        <span
+                            class="inline-block px-2.5 py-0.5 rounded-full bg-lorena-light text-lorena-dark text-[11px] font-bold mb-2">Jadwal
+                            Padat</span>
+                        <h3 class="font-extrabold text-base text-slate-900">Shuttle Bandara &amp; Jabodetabek</h3>
+                        <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">Layanan JAC &amp; JRC praktis tanpa
+                            antar-jemput langsung Bandara Soekarno-Hatta dan area perumahan.</p>
+                    </div>
+                    <p class="text-xs font-bold text-lorena-primary mt-4 pt-3 border-t border-slate-100">Mulai Rp 45.000
+                        • Tiap 30 Menit</p>
+                </div>
+
+                <div
+                    class="rounded-2xl border border-slate-200 p-5 flex flex-col justify-between hover:shadow-md transition">
+                    <div>
+                        <div class="bg-lorena-light rounded-xl p-5 flex justify-center mb-4">
+                            <svg class="w-28 h-14" viewBox="0 0 140 64" fill="none">
+                                <rect x="12" y="12" width="116" height="38" rx="6" fill="#0A4B2A" />
+                                <rect x="12" y="26" width="116" height="10" fill="#FFFFFF" />
+                                <circle cx="36" cy="52" r="8" fill="#0F172A" />
+                                <circle cx="104" cy="52" r="8" fill="#0F172A" />
+                            </svg>
+                        </div>
+                        <span
+                            class="inline-block px-2.5 py-0.5 rounded-full bg-lorena-light text-lorena-dark text-[11px] font-bold mb-2">Logistik
+                            Cepat</span>
+                        <h3 class="font-extrabold text-base text-slate-900">Lorena Express (Kirim Paket)</h3>
+                        <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">Kirim dokumen, motor, hingga barang
+                            besar antar pulau dengan pelacakan real-time dari beranda.</p>
+                    </div>
+                    <button onclick="openTrackModal()"
+                        class="text-left text-xs font-bold text-lorena-primary hover:underline mt-4 pt-3 border-t border-slate-100">
+                        Estimasi Ongkir &amp; Lacak →
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: Cara Pesan 1-2-3 & Promo Banner -->
+    <section id="bantuan" class="py-14 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-8">
+            <p class="text-xs font-bold uppercase tracking-wider text-lorena-primary mb-1">RAMAH SEMUA KALANGAN</p>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Cara pesan semudah 1–2–3, tanpa bingung &amp;
+                tanpa antre</h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-10">
+            <div class="bg-white rounded-2xl p-5 border border-slate-200/80">
+                <span
+                    class="w-7 h-7 rounded-lg bg-lorena-light text-lorena-primary font-extrabold text-xs flex items-center justify-center mb-3">1</span>
+                <h3 class="font-bold text-sm text-slate-900">Cari Rute &amp; Tanggal</h3>
+                <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">Ketik kota asal &amp; tujuan seperti di
+                    aplikasi travel biasa, atau klik rute populer sekali sentuh.</p>
+            </div>
+            <div class="bg-white rounded-2xl p-5 border border-slate-200/80">
+                <span
+                    class="w-7 h-7 rounded-lg bg-lorena-light text-lorena-primary font-extrabold text-xs flex items-center justify-center mb-3">2</span>
+                <h3 class="font-bold text-sm text-slate-900">Pilih Bus &amp; Kursi Sendiri</h3>
+                <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">Lihat denah kursi atas atau bawah secara
+                    visual, lengkap dengan info fasilitas &amp; harga.</p>
+            </div>
+            <div class="bg-white rounded-2xl p-5 border border-slate-200/80">
+                <span
+                    class="w-7 h-7 rounded-lg bg-lorena-light text-lorena-primary font-extrabold text-xs flex items-center justify-center mb-3">3</span>
+                <h3 class="font-bold text-sm text-slate-900">Bayar QRIS &amp; Dapat E-Ticket</h3>
+                <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">Bayar aman via QRIS, Virtual Account, atau
+                    Alfamart. E-ticket langsung dikirim ke WhatsApp Anda.</p>
+            </div>
+            <div class="bg-white rounded-2xl p-5 border border-slate-200/80">
+                <span
+                    class="w-7 h-7 rounded-lg bg-lorena-light text-lorena-primary font-extrabold text-xs flex items-center justify-center mb-3">4</span>
+                <h3 class="font-bold text-sm text-slate-900">Pantau Bus Live GPS</h3>
+                <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">Tidak perlu cemas menunggu di terminal — lihat
+                    posisi real-time bus &amp; nomor kontak agen resmi.</p>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            <div class="bg-gradient-to-r from-lorena-primary to-lorena-bright text-white rounded-2xl p-6 shadow-md">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-100">PROMO MAHASISWA &amp; ANAK
+                    MUDA</span>
+                <h3 class="text-xl font-extrabold mt-1">Diskon 15% Rute Jawa–Bali dengan KTM / QRIS</h3>
+                <p class="text-xs text-emerald-50 mt-2 leading-relaxed">Gunakan kode <span
+                        class="font-bold bg-white/20 px-2 py-0.5 rounded">LORENAMUDA</span> saat checkout. Berlaku untuk
+                    kelas Double Decker &amp; Executive.</p>
+            </div>
+            <div class="bg-white border border-slate-200 rounded-2xl p-6 flex flex-col justify-center">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-lorena-primary">PERJALANAN KELUARGA
+                    &amp; AGEN RESMI</span>
+                <h3 class="text-xl font-extrabold text-slate-900 mt-1">Butuh bantuan pesan atau carter rombongan?</h3>
+                <p class="text-xs text-slate-500 mt-2 leading-relaxed">Hubungi CS 24 Jam (<span
+                        class="font-bold text-slate-800">021-875 4966</span>) atau temukan 300+ agen resmi terdekat dari
+                    lokasi Anda.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="footer" class="bg-lorena-navy text-slate-300 pt-12 pb-8 text-xs">
+        <div
+            class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-10 border-b border-slate-800">
+            <div>
+                <h4 class="text-white font-bold text-sm mb-3">PT Eka Sari Lorena Transport Tbk</h4>
+                <p class="text-slate-400 leading-relaxed">Jl. K.H. Hasyim Ashari No. 15C, Jakarta Pusat. Melayani
+                    transportasi darat &amp; logistik sejak 1970.</p>
+            </div>
+            <div>
+                <h4 class="text-white font-bold text-sm mb-3">Layanan Penumpang</h4>
+                <ul class="space-y-2 text-slate-400">
+                    <li><a href="index.html" class="hover:text-white">Tiket Bus AKAP</a></li>
+                    <li><a href="#armada" class="hover:text-white">Shuttle Bandara (JAC &amp; JRC)</a></li>
+                    <li><a href="#bantuan" class="hover:text-white">Carter Bus Pariwisata</a></li>
+                    <li><button onclick="openTrackModal()" class="hover:text-white">Lorena Express &amp; Lacak
+                            Resi</button></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-white font-bold text-sm mb-3">Bantuan &amp; Informasi</h4>
+                <ul class="space-y-2 text-slate-400">
+                    <li><a href="#bantuan" class="hover:text-white">Cara Pesan &amp; Pembayaran</a></li>
+                    <li><a href="eticket.html" class="hover:text-white">Cek Status E-Ticket</a></li>
+                    <li><a href="#bantuan" class="hover:text-white">Syarat &amp; Ketentuan Reschedule</a></li>
+                    <li><a href="#bantuan" class="hover:text-white">Hubungi CS 24 Jam</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-white font-bold text-sm mb-3">Korporat &amp; Investor (Tbk)</h4>
+                <ul class="space-y-2 text-slate-400">
+                    <li>Tentang Kami &amp; Sejarah 1970</li>
+                    <li>RUPS &amp; Laporan Tahunan</li>
+                    <li>Keterbukaan Informasi Saham</li>
+                    <li>Tata Kelola &amp; Komite Audit</li>
+                </ul>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 text-slate-500 text-center sm:text-left">
+            © 2026 PT Eka Sari Lorena Transport Tbk. Seluruh Hak Cipta Dilindungi Undang-Undang.
+        </div>
+    </footer>
+
+    <!-- Modal Lacak Paket -->
+    <div id="trackModal"
+        class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="font-extrabold text-lg text-slate-900">Lacak Paket Lorena Express</h3>
+                <button onclick="closeTrackModal()"
+                    class="text-slate-400 hover:text-slate-600 text-xl font-bold">×</button>
+            </div>
+            <p class="text-xs text-slate-500 mb-3">Masukkan nomor resi pengiriman (contoh: <span
+                    class="font-mono font-bold text-slate-700">LRN-20261205</span>)</p>
+            <div class="flex gap-2">
+                <input id="resiInput" type="text" placeholder="Contoh: LRN-20261205"
+                    class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-lorena-bright" />
+                <button onclick="checkResi()"
+                    class="px-4 py-2.5 rounded-xl bg-lorena-bright text-white text-sm font-bold hover:bg-lorena-primary">Lacak</button>
+            </div>
+            <div id="resiResult"
+                class="hidden mt-4 p-3.5 rounded-xl bg-lorena-light border border-emerald-200 text-xs text-lorena-dark">
+                <p class="font-bold">Status: Dalam Perjalanan (Tol Trans-Jawa)</p>
+                <p class="mt-1">Armada Express #04 • Estimasi tiba di Hub Surabaya pukul 06:30 WIB.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+            document.getElementById('mobileMenu').classList.toggle('hidden');
+        });
+
+        function switchServiceTab(type) {
+            const tabAkap = document.getElementById('tabAkap');
+            const tabShuttle = document.getElementById('tabShuttle');
+            if (type === 'akap') {
+                tabAkap.className = 'px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border-2 border-lorena-bright bg-lorena-light text-lorena-dark flex items-center gap-2 transition';
+                tabShuttle.className = 'px-4 py-2 rounded-full text-xs sm:text-sm font-medium border border-slate-200 text-slate-600 hover:bg-slate-50 flex items-center gap-2 transition';
+            } else {
+                tabShuttle.className = 'px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border-2 border-lorena-bright bg-lorena-light text-lorena-dark flex items-center gap-2 transition';
+                tabAkap.className = 'px-4 py-2 rounded-full text-xs sm:text-sm font-medium border border-slate-200 text-slate-600 hover:bg-slate-50 flex items-center gap-2 transition';
+                document.getElementById('originSelect').value = 'Bogor (Terminal Baranangsiang)';
+                document.getElementById('destSelect').value = 'Jakarta (Semua Terminal)';
+            }
+        }
+
+        function swapLocations() {
+            const origin = document.getElementById('originSelect');
+            const dest = document.getElementById('destSelect');
+            const temp = origin.value;
+            origin.value = dest.value;
+            dest.value = temp;
+        }
+
+        function quickFillRoute(origin, dest) {
+            document.getElementById('originSelect').value = origin;
+            document.getElementById('destSelect').value = dest;
+        }
+
+        function selectPopularRoute(origin, dest) {
+            const searchData = {
+                origin: origin,
+                destination: dest,
+                date: document.getElementById('dateInput').value || '2026-12-12',
+                passengers: 1
+            };
+            localStorage.setItem('lorenaSearch', JSON.stringify(searchData));
+            window.location.href = 'hasil.html';
+        }
+
+        function handleSearchSubmit(e) {
+            e.preventDefault();
+            const searchData = {
+                origin: document.getElementById('originSelect').value,
+                destination: document.getElementById('destSelect').value,
+                date: document.getElementById('dateInput').value,
+                passengers: parseInt(document.getElementById('paxSelect').value, 10)
+            };
+            localStorage.setItem('lorenaSearch', JSON.stringify(searchData));
+            window.location.href = 'hasil.html';
+        }
+
+        function openTrackModal() {
+            document.getElementById('trackModal').classList.remove('hidden');
+        }
+        function closeTrackModal() {
+            document.getElementById('trackModal').classList.add('hidden');
+        }
+        function checkResi() {
+            document.getElementById('resiResult').classList.remove('hidden');
+        }
+    </script>
+</body>
+
+</html>
